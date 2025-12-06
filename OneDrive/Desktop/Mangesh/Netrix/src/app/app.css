@@ -1,0 +1,12 @@
+@import "tailwindcss";
+div{
+    background-color: gray;
+    height: 50px;
+    width: 1500px;
+    display: flex;
+    justify-content: space-evenly;
+}
+a{
+    color: red;
+    font-size: 30px;
+}

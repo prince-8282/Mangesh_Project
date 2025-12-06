@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+/* Fade Up */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 1s ease-out forwards;
+}
+
+/* Slide Down */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-down {
+  animation: slideDown 1s ease-out forwards;
+}
+
+/* Scale-in Entrance */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.scale-animation {
+  animation: scaleIn 1s ease-out forwards;
+}
+
+/* Floating Blobs */
+.blob-1, .blob-2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  filter: blur(100px);
+  opacity: 0.6;
+  animation: blobMove 12s ease-in-out infinite alternate;
+  z-index: -1;
+}
+.blob-1 {
+  top: -50px;
+  left: -50px;
+  background: #8b5cf6; /* purple */
+}
+.blob-2 {
+  bottom: -60px;
+  right: -40px;
+  background: #60a5fa; /* blue */
+}
+
+@keyframes blobMove {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(40px, -30px) scale(1.15); }
+}
+
+/* Typing Animation */
+.typing-text {
+  overflow: hidden;
+  border-right: 3px solid #000;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 3s steps(25) infinite, blink 0.7s step-end infinite alternate;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Shine Sliding Effect */
+.shine-effect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, white 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: 0.5s;
+}
+.shine-effect:hover::after {
+  transform: translateX(100%);
+}

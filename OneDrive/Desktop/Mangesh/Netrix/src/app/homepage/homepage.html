@@ -1,0 +1,60 @@
+<div class="relative min-h-screen overflow-hidden bg-linear-to-br from-purple-300 via-blue-200 to-indigo-300 flex items-center justify-center p-6">
+
+  <!-- Floating Gradient Blobs -->
+  <div class="blob-1"></div>
+  <div class="blob-2"></div>
+
+  <div 
+    class="bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl w-full max-w-5xl min-h-[80vh] p-10 relative animate-fade-in scale-animation">
+
+    <!-- Login / Signup Buttons -->
+    <div class="absolute top-6 right-6 flex gap-4 animate-slide-down">
+      <button 
+        (click)="goToLogin()" 
+        class="text-gray-700 hover:text-black font-medium hover:scale-105 transition duration-300">
+        Log in
+      </button>
+
+      <button 
+        (click)="goToSignup()" 
+        class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 hover:scale-110 shadow-lg transition duration-300">
+        Sign up
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex flex-col items-start justify-center h-full mt-20">
+
+      <p class="uppercase tracking-wider text-gray-600 text-sm mb-3 opacity-0 animate-fade-up [animation-delay:0.4s]">
+        - Welcome to Netrix
+      </p>
+
+      <!-- Typing Animation -->
+      <h1 
+        class="typing-text text-5xl font-extrabold text-gray-900 leading-tight max-w-2xl mb-2">
+        Your Words Matter.
+      </h1>
+
+      <h1 class="text-4xl font-bold text-gray-900 opacity-0 animate-fade-up [animation-delay:1.2s]">
+        Share Yours Stories That Inspire The World.
+      </h1>
+
+      <p 
+        class="text-gray-600 text-lg mt-4 max-w-xl opacity-0 animate-fade-up [animation-delay:1.5s]">
+        Express yourself, write freely, and build your digital presence with Netrix.
+      </p>
+
+      <!-- Buttons -->
+      <div class="mt-8 flex gap-4 opacity-0 animate-fade-up [animation-delay:1.8s]">
+        <button 
+          (click)="getStarted()" 
+          class="relative bg-blue-600 text-white px-8 py-3 rounded-xl text-lg font-semibold shadow-lg hover:bg-blue-700 
+                 hover:scale-105 transition duration-300 overflow-hidden shine-effect">
+          Get Started
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

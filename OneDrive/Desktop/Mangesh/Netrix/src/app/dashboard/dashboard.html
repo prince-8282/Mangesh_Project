@@ -1,0 +1,83 @@
+<div class="min-h-screen bg-gray-100">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-md px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+    <h2 class="text-2xl font-bold text-gray-800">📘 Netrix Dashboard</h2>
+
+    <div class="flex items-center gap-6">
+      
+    <button
+  (click)="toggleTheme()"
+  class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg text-gray-900 dark:text-gray-100">
+  {{ documentElement.classList.contains('dark') ? '🌞 Light' : '🌙 Dark' }}
+</button>
+      <button class="text-gray-600 hover:text-black transition">Home</button>
+      <button class="text-gray-600 hover:text-black transition">My Blogs</button>
+      <button class="text-gray-600 hover:text-black transition">Profile</button>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Logout</button>
+    </div>
+  </nav>
+
+  <div class="p-6">
+
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-md p-8 mb-8 animate-fade-in">
+      <h1 class="text-4xl font-bold text-gray-800">Welcome, {{ userName }} 👋</h1>
+      <p class="text-gray-600 mt-2">Here is your blogging activity overview.</p>
+
+      <button
+        (click)="createBlog()"
+        class="mt-5 bg-blue-600 text-white px-6 py-2 rounded-xl hover:bg-blue-700 transition shadow-md flex items-center gap-2">
+        ➕ Create New Blog
+      </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid md:grid-cols-3 gap-6 animate-fade-up">
+
+      <div class="stat-card">
+        <h3 class="stat-title">Total Blogs</h3>
+        <p class="stat-value">{{ animatedTotal }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="stat-title">Published</h3>
+        <p class="stat-value">{{ animatedPublished }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="stat-title">Drafts</h3>
+        <p class="stat-value">{{ animatedDrafts }}</p>
+      </div>
+
+    </div>
+
+    <!-- Recent Blogs -->
+    <div class="mt-10 animate-fade-up">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Your Recent Blogs</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let blog of recentBlogs"
+            class="blog-card hover:shadow-xl transition transform hover:-translate-y-1">
+
+          <img [src]="blog.image"
+                class="rounded-t-xl w-full h-40 object-cover">
+
+          <div class="p-4">
+            <h3 class="font-semibold text-lg text-gray-800">{{ blog.title }}</h3>
+            <p class="text-gray-600 text-sm mt-2 line-clamp-2">
+              {{ blog.description }}
+            </p>
+
+            <button class="mt-4 text-blue-600 font-medium hover:underline">
+              Read More →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
